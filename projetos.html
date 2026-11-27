@@ -1,99 +1,190 @@
 <!DOCTYPE html>
-<html lang="pt-br">
+<html lang="pt-BR">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Todos os Projetos | Reginaldo Castro</title>
-    <link rel="stylesheet" href="style.css">
+    <meta name="theme-color" content="#090b10">
+    <meta name="description" content="Projetos de desenvolvimento Full Stack, Machine Learning e análise de dados de Reginaldo Castro.">
+    <title>Projetos | Reginaldo Castro</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="style.css">
 </head>
-<body class="bg-dark">
-    <header style="position: relative;">
-        <nav class="container">
-            <a href="index.html" style="text-decoration: none;">
-                <div class="logo">RC<span>.Software Engineer</span></div>
-            </a>
-            <a href="index.html" class="btn secondary" id="btn-voltar" style="padding: 5px 15px;"> <i class="fas fa-arrow-left"></i> Voltar</a>
+<body>
+    <header class="site-header">
+        <nav class="container nav-bar" aria-label="Navegação principal">
+            <a class="logo" href="index.html" aria-label="Reginaldo Castro, início"><img src="img/logo-rg.svg" width="48" height="35" alt="" aria-hidden="true"></a>
+            <a class="btn secondary" href="index.html"><i class="fas fa-arrow-left" aria-hidden="true"></i> Voltar ao início</a>
         </nav>
     </header>
 
-    <main class="container" style="padding: 50px 0;">
-        <h1 class="section-title">Portfólio Completo</h1>
-        
-        <div class="projects-grid">
-            
-            <div class="project-card highlight">
-                <div class="project-info">
-                    <span class="badge">PÓS-GRADUAÇÃO</span>
-                    <h3>Classificação de Sentimentos com BERT</h3>
-                    <p>Pesquisa focada em utilizar Processamento de Linguagem Natural (NLP) para análise de textos psicoterapêuticos utilizando modelos Transformers.</p>
-                    <div class="project-tags">
-                        <span>Python</span><span>PyTorch</span><span>BERT</span><span>NLP</span><span>Scikit-learn</span>
-                    </div>
-                    <span class="link"><i class="fas fa-microscope"></i> Pesquisa Acadêmica</span>
-                    <span class="btn secondary small disabled">Em Breve</span>
-                </div>
+    <main class="inner-page">
+        <section class="page-intro">
+            <div class="container">
+                <p class="eyebrow">PORTFÓLIO · SELEÇÃO DE TRABALHOS</p>
+                <h1>Projetos que<br><span>resolvem problemas.</span></h1>
+                <p>Da gestão financeira pessoal a aplicativos Android, APIs e soluções web: projetos que demonstram diferentes frentes do meu trabalho.</p>
             </div>
+        </section>
 
-            <div class="project-card">
-                <div class="project-image">
-                    <img src="img/multiview.png" alt="Dashboard Multiview">
-                </div>
-                <div class="project-info">
-                    <h3>Dashboard Multiview</h3>
-                    <p>Agregador de APIs para monitoramento em tempo real de centrais de transmissão e gestão de propagandas.</p>
-                    <div class="project-tags">
-                        <span>Python</span><span>Django</span><span>APIs</span><span>JS</span>
+        <section class="container page-main" aria-label="Lista de projetos">
+            <div class="projects-grid">
+                <article class="project-card">
+                    <div class="project-visual project-visual-fincontrol" aria-hidden="true">
+                        <span class="visual-overline">ANDROID · FINANÇAS PESSOAIS</span>
+                        <span class="visual-glyph"><i class="fas fa-wallet"></i></span>
+                        <span class="visual-wordmark">FinControl <span class="visual-indicator"></span></span>
                     </div>
-                    <span class="btn secondary small disabled">Em Breve</span>
-                </div>
+                    <div class="project-info">
+                        <p class="project-kicker">FINANÇAS PESSOAIS · ANDROID</p>
+                        <h3>FinControl</h3>
+                        <p>Aplicativo Android para controle financeiro pessoal, desenvolvido para ajudar a organizar as finanças do dia a dia.</p>
+                        <div class="project-tags"><span>Android</span><span>Kotlin</span><span>Jetpack Compose</span></div>
+                        <a class="text-link" href="https://github.com/reginaldo-castro/FinControl" target="_blank" rel="noopener noreferrer">Ver no GitHub <i class="fas fa-arrow-up-right-from-square" aria-hidden="true"></i></a>
+                    </div>
+                </article>
+
+                <article class="project-card">
+                    <div class="project-visual project-visual-pdv-backend" aria-hidden="true">
+                        <span class="visual-overline">PDV MOBILE · API</span>
+                        <span class="visual-glyph"><i class="fas fa-server"></i></span>
+                        <span class="visual-wordmark">Backend <span class="visual-indicator"></span></span>
+                    </div>
+                    <div class="project-info">
+                        <p class="project-kicker">BACKEND · PDV MOBILE</p>
+                        <h3>PDV Mobile — Backend</h3>
+                        <p>API em NestJS para o aplicativo PDV Mobile, com autenticação JWT, perfis e gestão de sessão.</p>
+                        <div class="project-tags"><span>NestJS</span><span>TypeScript</span><span>Prisma</span><span>PostgreSQL</span></div>
+                        <a class="text-link" href="https://github.com/reginaldo-castro/pdvMobileBackend" target="_blank" rel="noopener noreferrer">Ver no GitHub <i class="fas fa-arrow-up-right-from-square" aria-hidden="true"></i></a>
+                    </div>
+                </article>
+
+                <article class="project-card">
+                    <div class="project-visual project-visual-pdv-app" aria-hidden="true">
+                        <span class="visual-overline">PDV MOBILE · ANDROID</span>
+                        <span class="visual-glyph"><i class="fas fa-mobile-screen-button"></i></span>
+                        <span class="visual-wordmark">PDV Mobile <span class="visual-indicator"></span></span>
+                    </div>
+                    <div class="project-info">
+                        <p class="project-kicker">APLICATIVO · ANDROID</p>
+                        <h3>PDV Mobile</h3>
+                        <p>Aplicativo Android integrado ao backend do PDV Mobile, com login, perfis e armazenamento seguro de sessão.</p>
+                        <div class="project-tags"><span>Android</span><span>Kotlin</span><span>Jetpack Compose</span><span>Retrofit</span></div>
+                        <a class="text-link" href="https://github.com/reginaldo-castro/pdvMobile" target="_blank" rel="noopener noreferrer">Ver no GitHub <i class="fas fa-arrow-up-right-from-square" aria-hidden="true"></i></a>
+                    </div>
+                </article>
+
+                <article class="project-card">
+                    <div class="project-visual project-visual-hotel" aria-hidden="true">
+                        <span class="visual-overline">HOSPITALIDADE · RESERVAS</span>
+                        <span class="visual-glyph"><i class="fas fa-hotel"></i></span>
+                        <span class="visual-wordmark">Hotel <span class="visual-indicator"></span></span>
+                    </div>
+                    <div class="project-info">
+                        <p class="project-kicker">SISTEMA FULL STACK</p>
+                        <h3>Sistema de Reserva de Hotel</h3>
+                        <p>Sistema de gestão de reservas hoteleiras com aplicação web, API e infraestrutura em containers.</p>
+                        <div class="project-tags"><span>Django REST</span><span>Next.js</span><span>TypeScript</span><span>PostgreSQL</span></div>
+                        <a class="text-link" href="https://github.com/reginaldo-castro/sistema-reserva-hotel" target="_blank" rel="noopener noreferrer">Ver no GitHub <i class="fas fa-arrow-up-right-from-square" aria-hidden="true"></i></a>
+                    </div>
+                </article>
+
+                <article class="project-card">
+                    <div class="project-visual project-visual-system-ui" aria-hidden="true">
+                        <span class="visual-overline">DEV TITANS 09 · AOSP</span>
+                        <span class="visual-glyph"><i class="fab fa-android"></i></span>
+                        <span class="visual-wordmark">System UI <span class="visual-indicator"></span></span>
+                    </div>
+                    <div class="project-info">
+                        <p class="project-kicker">ATIVIDADE DE CURSO · AOSP</p>
+                        <h3>Hands-On Final — System UI</h3>
+                        <p>Projeto final em equipe do DevTITANS 09 para personalizar o Android System UI, incluindo animação de carregamento e rotação automática contextual.</p>
+                        <div class="project-tags"><span>Android</span><span>AOSP</span><span>System UI</span><span>DevTITANS</span></div>
+                        <a class="text-link" href="https://github.com/reginaldo-castro/Hands-On-Final-System-UI" target="_blank" rel="noopener noreferrer">Ver no GitHub <i class="fas fa-arrow-up-right-from-square" aria-hidden="true"></i></a>
+                    </div>
+                </article>
+
+                <article class="project-card">
+                    <div class="project-visual project-visual-churras" aria-hidden="true">
+                        <span class="visual-overline">OPERAÇÃO · PEDIDOS</span>
+                        <span class="visual-glyph"><i class="fas fa-utensils"></i></span>
+                        <span class="visual-wordmark">Churras <span class="visual-indicator"></span></span>
+                    </div>
+                    <div class="project-info">
+                        <p class="project-kicker">APLICAÇÃO WEB</p>
+                        <h3>Churras</h3>
+                        <p>Aplicação web para cardápio, pedidos, operação da equipe e emissão de comprovantes internos imprimíveis.</p>
+                        <div class="project-tags"><span>Next.js</span><span>React</span><span>PostgreSQL</span><span>Prisma</span></div>
+                        <a class="text-link" href="https://github.com/reginaldo-castro/churras" target="_blank" rel="noopener noreferrer">Ver no GitHub <i class="fas fa-arrow-up-right-from-square" aria-hidden="true"></i></a>
+                    </div>
+                </article>
+
+                <article class="project-card">
+                    <div class="project-image"><img src="img/ctrlvisitante.png" alt="Tela do sistema de portaria inteligente" loading="lazy"></div>
+                    <div class="project-info">
+                        <p class="project-kicker">CONTROLE DE ACESSO</p>
+                        <h3>Portaria Inteligente</h3>
+                        <p>Aplicação Full Stack para controle de portaria empresarial, registro de visitantes e gestão de horários.</p>
+                        <div class="project-tags"><span>Python</span><span>Django</span><span>PostgreSQL</span><span>Docker</span></div>
+                        <a class="text-link" href="https://github.com/reginaldo-castro/registrovisitante" target="_blank" rel="noopener noreferrer">Ver no GitHub <i class="fas fa-arrow-up-right-from-square" aria-hidden="true"></i></a>
+                    </div>
+                </article>
+
+                <article class="project-card">
+                    <div class="project-image"><img src="img/kits.png" alt="Interface de gestão de kits e equipamentos" loading="lazy"></div>
+                    <div class="project-info">
+                        <p class="project-kicker">GESTÃO DE OPERAÇÕES</p>
+                        <h3>Gestão de Equipamentos</h3>
+                        <p>Controle de inventário e movimentação de kits de transmissão para equipes de reportagem.</p>
+                        <div class="project-tags"><span>Python</span><span>Django</span><span>MySQL</span><span>Docker</span></div>
+                        <a class="text-link" href="https://github.com/reginaldo-castro/kit" target="_blank" rel="noopener noreferrer">Ver no GitHub <i class="fas fa-arrow-up-right-from-square" aria-hidden="true"></i></a>
+                    </div>
+                </article>
+
+                <article class="project-card">
+                    <div class="project-image"><img src="img/multiview.png" alt="Dashboard de monitoramento multiview" loading="lazy"></div>
+                    <div class="project-info">
+                        <p class="project-kicker">MONITORAMENTO</p>
+                        <h3>Dashboard Multiview</h3>
+                        <p>Agregador de APIs para acompanhamento de centrais de transmissão e gestão de informações operacionais.</p>
+                        <div class="project-tags"><span>Python</span><span>Django</span><span>APIs REST</span><span>JavaScript</span></div>
+                    </div>
+                </article>
+
+                <article class="project-card project-research">
+                    <div class="research-mark" aria-hidden="true"><i class="fas fa-quote-left"></i></div>
+                    <div class="project-info">
+                        <p class="project-kicker">PESQUISA · NLP</p>
+                        <h3>Classificação de Sentimentos com BERT</h3>
+                        <p>Pesquisa de pós-graduação sobre processamento de linguagem natural aplicado à análise de textos psicoterapêuticos.</p>
+                        <div class="project-tags"><span>Python</span><span>PyTorch</span><span>BERT</span><span>Scikit-learn</span></div>
+                        <span class="project-status"><span></span> Pesquisa acadêmica</span>
+                    </div>
+                </article>
+
+                <article class="project-card project-research">
+                    <div class="research-mark" aria-hidden="true"><i class="fas fa-chart-line"></i></div>
+                    <div class="project-info">
+                        <p class="project-kicker">DATA SCIENCE</p>
+                        <h3>Análise Exploratória de Dados</h3>
+                        <p>Exploração, tratamento e visualização de dados para apoiar a compreensão de conjuntos de dados.</p>
+                        <div class="project-tags"><span>Pandas</span><span>Seaborn</span><span>Matplotlib</span><span>Jupyter</span></div>
+                        <span class="project-status"><span></span> Projeto de dados</span>
+                    </div>
+                </article>
             </div>
-
-            <div class="project-card">
-                <div class="project-image">
-                        <img src="img/ctrlvisitante.png" alt="Sistema de Portaria">
-                    </div>
-                <div class="project-info">
-                    <h3>Portaria Inteligente</h3>
-                    <p>Aplicação Full Stack para controle de portaria empresarial com registro de fotos e gestão de horários.</p>
-                    <div class="project-tags">
-                        <span>Django</span><span>PostgreSQL</span><span>Docker</span><span>Python</span>
-                    </div>
-                    <a href="https://github.com/reginaldo-castro/registrovisitante" target="_blank" class="link">GitHub <i class="fas fa-external-link-alt"></i></a>
-                </div>
-            </div>
-
-            <div class="project-card">
-                <div class="project-image">
-                        <img src="img/kits.png" alt="Gestão de Kits">
-                </div>
-                <div class="project-info">
-                    <h3>Gestão de Equipamentos (Kits)</h3>
-                    <p>Controle de inventário, saída e entrada de equipamentos técnicos para equipes de reportagem.</p>
-                    <div class="project-tags">
-                        <span>Django</span><span>MySQL</span><span>Docker</span><span>Python</span>
-                    </div>
-                    <a href="https://github.com/reginaldo-castro/kit" target="_blank" class="link">GitHub <i class="fas fa-external-link-alt"></i></a>
-                </div>
-            </div>
-
-            <div class="project-card">
-                <div class="project-info">
-                    <span class="badge" style="background: var(--secondary-color);">DATA SCIENCE</span>
-                    <h3>Análise Exploratória (EDA)</h3>
-                    <p>Scripts avançados para limpeza, tratamento e visualização de dados utilizando bibliotecas estatísticas.</p>
-                    <div class="project-tags">
-                        <span>Pandas</span><span>Seaborn</span><span>Matplotlib</span><span>Jupyter</span>
-                    </div>
-                    <span class="link"><i class="fas fa-chart-bar"></i> Projeto de Dados</span>
-                </div>
-            </div>
-
-        </div>
+        </section>
     </main>
 
-    <footer style="text-align: center; padding: 40px;">
-        <p>© 2025 Reginaldo Castro | Todos os direitos reservados.</p>
+    <footer class="site-footer">
+        <div class="container footer-inner">
+            <a class="logo" href="index.html" aria-label="Reginaldo Castro, início"><img src="img/logo-rg.svg" width="48" height="35" alt="" aria-hidden="true"></a>
+            <p>© <span id="current-year"></span> Reginaldo Castro.</p>
+            <a class="back-to-top" href="projetos.html">Voltar ao início <i class="fas fa-arrow-up" aria-hidden="true"></i></a>
+        </div>
     </footer>
+    <script src="script.js" defer></script>
 </body>
 </html>

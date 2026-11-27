@@ -1,84 +1,102 @@
 const menuToggle = document.querySelector('.menu-toggle');
 const navLinks = document.querySelector('.nav-links');
 
+const setMenuOpen = (isOpen) => {
+    if (!menuToggle || !navLinks) return;
+
+    navLinks.classList.toggle('nav-active', isOpen);
+    document.body.classList.toggle('menu-open', isOpen);
+    menuToggle.setAttribute('aria-expanded', String(isOpen));
+    menuToggle.setAttribute('aria-label', isOpen ? 'Fechar menu' : 'Abrir menu');
+
+    const icon = menuToggle.querySelector('i');
+    if (icon) {
+        icon.classList.toggle('fa-bars', !isOpen);
+        icon.classList.toggle('fa-xmark', isOpen);
+    }
+};
+
 if (menuToggle && navLinks) {
     menuToggle.addEventListener('click', () => {
-        navLinks.classList.toggle('nav-active');
-        
-        const icon = menuToggle.querySelector('i');
-        if (navLinks.classList.contains('nav-active')) {
-            icon.classList.replace('fa-bars', 'fa-times');
-        } else {
-            icon.classList.replace('fa-times', 'fa-bars');
-        }
+        setMenuOpen(menuToggle.getAttribute('aria-expanded') !== 'true');
+    });
+
+    navLinks.querySelectorAll('a').forEach((link) => {
+        link.addEventListener('click', () => setMenuOpen(false));
+    });
+
+    document.addEventListener('keydown', (event) => {
+        if (event.key === 'Escape') setMenuOpen(false);
     });
 }
 
-document.querySelectorAll('.nav-links a').forEach(link => {
-    link.addEventListener('click', () => {
-        navLinks.classList.remove('nav-active');
-        const icon = menuToggle.querySelector('i');
-        icon.classList.replace('fa-times', 'fa-bars');
-    });
-});
+const currentYear = document.querySelector('#current-year');
+if (currentYear) currentYear.textContent = new Date().getFullYear();
 
-const form = document.querySelector('#contact-form'); 
+if (window.gsap && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    const introItems = document.querySelectorAll('.hero-copy > .eyebrow, .hero-copy > h1, .hero-copy > h2, .hero-copy > .hero-description, .hero-copy > .cta-buttons, .hero-meta');
+
+    window.gsap.timeline({ defaults: { duration: 0.65, ease: 'power3.out' } })
+        .from(introItems, { y: 18, autoAlpha: 0, stagger: 0.08 })
+        .from('.portrait-frame', { y: 14, autoAlpha: 0, duration: 0.75 }, 0.18);
+}
+
+const form = document.querySelector('#contact-form');
 
 const showToast = (message, isError = false) => {
-    const oldToast = document.querySelector('.toast');
-    if (oldToast) oldToast.remove();
+    document.querySelector('.toast')?.remove();
 
     const toast = document.createElement('div');
-    toast.className = 'toast';
-    if (isError) toast.style.backgroundColor = '#ff4757';
-    
-    toast.innerHTML = `
-        <i class="fas ${isError ? 'fa-exclamation-circle' : 'fa-check-circle'}"></i>
-        <span>${message}</span>
-    `;
-    
-    document.body.appendChild(toast);
-    
-    setTimeout(() => toast.classList.add('show'), 100);
+    toast.className = `toast${isError ? ' toast-error' : ''}`;
+    toast.setAttribute('role', isError ? 'alert' : 'status');
+    toast.setAttribute('aria-live', isError ? 'assertive' : 'polite');
 
-    setTimeout(() => {
+    const icon = document.createElement('i');
+    icon.className = `fas ${isError ? 'fa-circle-exclamation' : 'fa-circle-check'}`;
+    icon.setAttribute('aria-hidden', 'true');
+
+    const text = document.createElement('span');
+    text.textContent = message;
+    toast.append(icon, text);
+    document.body.appendChild(toast);
+
+    window.requestAnimationFrame(() => toast.classList.add('show'));
+    window.setTimeout(() => {
         toast.classList.remove('show');
-        setTimeout(() => toast.remove(), 400);
+        window.setTimeout(() => toast.remove(), 200);
     }, 4000);
 };
 
 if (form) {
-    form.addEventListener('submit', async (e) => {
-        e.preventDefault();
-        
-        const btn = form.querySelector('button');
-        const originalText = btn.innerHTML;
-        
-        btn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Enviando...';
-        btn.disabled = true;
+    form.addEventListener('submit', async (event) => {
+        event.preventDefault();
 
-        const formData = new FormData(form);
+        const button = form.querySelector('button[type="submit"]');
+        if (!button) return;
+
+        const originalContent = button.innerHTML;
+        button.innerHTML = '<i class="fas fa-spinner fa-spin" aria-hidden="true"></i> Enviando...';
+        button.disabled = true;
 
         try {
             const response = await fetch(form.action, {
                 method: 'POST',
-                body: formData,
-                headers: { 'Accept': 'application/json' }
+                body: new FormData(form),
+                headers: { Accept: 'application/json' }
             });
 
-            if (response.ok) {
-                showToast('Mensagem enviada com sucesso!');
-                form.reset();
-                localStorage.removeItem('userName');
-                localStorage.removeItem('userEmail');
-            } else {
-                showToast('Erro ao enviar mensagem.', true);
+            if (!response.ok) {
+                showToast('Não foi possível enviar sua mensagem. Tente novamente.', true);
+                return;
             }
-        } catch (error) {
-            showToast('Erro de conexão com o servidor.', true);
+
+            showToast('Mensagem enviada com sucesso!');
+            form.reset();
+        } catch {
+            showToast('Erro de conexão. Verifique sua internet e tente novamente.', true);
         } finally {
-            btn.innerHTML = originalText;
-            btn.disabled = false;
+            button.innerHTML = originalContent;
+            button.disabled = false;
         }
     });
 }

@@ -1,0 +1,150 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="112 116 280 200" role="img" aria-labelledby="title description">
+  <title id="title">Logo RG</title>
+  <desc id="description">Monograma RG em metal lavanda com brilho animado.</desc>
+  <defs>
+    <linearGradient id="metal-base" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#ded9ff"/>
+      <stop offset="28%" stop-color="#9a8ed0"/>
+      <stop offset="52%" stop-color="#c9c1fa"/>
+      <stop offset="76%" stop-color="#756aaa"/>
+      <stop offset="100%" stop-color="#b6a4ff"/>
+    </linearGradient>
+    <linearGradient id="metal-bevel" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#f3f0ff" stop-opacity="0.9"/>
+      <stop offset="50%" stop-color="#a89ddb" stop-opacity="0.35"/>
+      <stop offset="100%" stop-color="#332f52" stop-opacity="0.95"/>
+    </linearGradient>
+    <pattern id="brushed-lines" width="100" height="4" patternUnits="userSpaceOnUse" patternTransform="rotate(-12)">
+      <line x1="0" y1="0" x2="100" y2="0" stroke="#ffffff" stroke-opacity="0.1" stroke-width="1"/>
+      <line x1="0" y1="2" x2="100" y2="2" stroke="#24203d" stroke-opacity="0.12" stroke-width="1"/>
+    </pattern>
+    <filter id="neon-glow" x="-40%" y="-40%" width="180%" height="180%">
+      <feGaussianBlur stdDeviation="3.5" result="blur-one"/>
+      <feGaussianBlur stdDeviation="9" result="blur-two"/>
+      <feMerge>
+        <feMergeNode in="blur-two"/>
+        <feMergeNode in="blur-one"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+    <filter id="metal-shadow" x="-20%" y="-20%" width="140%" height="140%">
+      <feDropShadow dx="0" dy="8" stdDeviation="6" flood-color="#090b10" flood-opacity="0.75"/>
+    </filter>
+  </defs>
+
+  <g filter="url(#metal-shadow)">
+    <polygon points="122,192 152,226 152,302 122,302" fill="url(#metal-base)" stroke="url(#metal-bevel)" stroke-width="1.5"/>
+    <polygon points="122,192 152,226 152,302 122,302" fill="url(#brushed-lines)"/>
+
+    <path d="M122,130
+             L196,130
+             C238,130 264,154 264,188
+             C264,212 250,231 229,240
+             L208,217
+             C221,212 230,201 230,188
+             C230,169 216,158 194,158
+             L152,158
+             L234,251
+             C254,274 274,282 296,282
+             C323,282 342,265 348,242
+             L304,242
+             L328,215
+             L382,215
+             L382,302
+             L360,278
+             C344,297 321,309 294,309
+             C260,309 233,295 208,267
+             L122,169 Z"
+          fill="url(#metal-base)" stroke="url(#metal-bevel)" stroke-width="1.5"/>
+    <path d="M122,130
+             L196,130
+             C238,130 264,154 264,188
+             C264,212 250,231 229,240
+             L208,217
+             C221,212 230,201 230,188
+             C230,169 216,158 194,158
+             L152,158
+             L234,251
+             C254,274 274,282 296,282
+             C323,282 342,265 348,242
+             L304,242
+             L328,215
+             L382,215
+             L382,302
+             L360,278
+             C344,297 321,309 294,309
+             C260,309 233,295 208,267
+             L122,169 Z"
+          fill="url(#brushed-lines)"/>
+
+    <path d="M255,142
+             C272,131 292,126 313,126
+             C343,126 367,139 381,161
+             L355,180
+             C345,164 330,155 312,155
+             C296,155 282,160 271,168 Z"
+          fill="url(#metal-base)" stroke="url(#metal-bevel)" stroke-width="1.5"/>
+    <path d="M255,142
+             C272,131 292,126 313,126
+             C343,126 367,139 381,161
+             L355,180
+             C345,164 330,155 312,155
+             C296,155 282,160 271,168 Z"
+          fill="url(#brushed-lines)"/>
+  </g>
+
+  <g fill="none" stroke-linecap="round" stroke-linejoin="round">
+    <path class="trace trace-primary"
+          d="M122,130
+             L196,130
+             C238,130 264,154 264,188
+             C264,212 250,231 229,240
+             L208,217
+             C221,212 230,201 230,188
+             C230,169 216,158 194,158
+             L152,158
+             L234,251
+             C254,274 274,282 296,282
+             C323,282 342,265 348,242
+             L304,242
+             L328,215
+             L382,215
+             L382,302"/>
+    <path class="trace trace-secondary"
+          d="M255,142
+             C272,131 292,126 313,126
+             C343,126 367,139 381,161
+             L355,180
+             C345,164 330,155 312,155
+             C296,155 282,160 271,168 Z
+             M122,192 L152,226 L152,302 L122,302 Z"/>
+  </g>
+
+  <style>
+    .trace {
+      filter: url(#neon-glow);
+      stroke: #c5baff;
+    }
+    .trace-primary {
+      stroke-width: 4;
+      stroke-dasharray: 220 880;
+      animation: trace-primary 6.5s linear infinite;
+    }
+    .trace-secondary {
+      stroke-width: 3.5;
+      stroke-dasharray: 180 920;
+      animation: trace-secondary 6.5s linear infinite;
+    }
+    @keyframes trace-primary {
+      from { stroke-dashoffset: 1100; }
+      to { stroke-dashoffset: 0; }
+    }
+    @keyframes trace-secondary {
+      from { stroke-dashoffset: 550; }
+      to { stroke-dashoffset: -550; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .trace { animation: none; }
+    }
+  </style>
+</svg>
