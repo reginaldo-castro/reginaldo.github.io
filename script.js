@@ -33,14 +33,6 @@ if (menuToggle && navLinks) {
 const currentYear = document.querySelector('#current-year');
 if (currentYear) currentYear.textContent = new Date().getFullYear();
 
-if (window.gsap && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
-    const introItems = document.querySelectorAll('.hero-copy > .eyebrow, .hero-copy > h1, .hero-copy > h2, .hero-copy > .hero-description, .hero-copy > .cta-buttons, .hero-meta');
-
-    window.gsap.timeline({ defaults: { duration: 0.65, ease: 'power3.out' } })
-        .from(introItems, { y: 18, autoAlpha: 0, stagger: 0.08 })
-        .from('.portrait-frame', { y: 14, autoAlpha: 0, duration: 0.75 }, 0.18);
-}
-
 const form = document.querySelector('#contact-form');
 
 const showToast = (message, isError = false) => {
@@ -100,3 +92,98 @@ if (form) {
         }
     });
 }
+
+const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+const runHeroTypewriter = () => {
+    const line1 = document.querySelector('#tw-line1');
+    const line2 = document.querySelector('#tw-line2');
+    if (!line1 || !line2) return;
+
+    const text1 = 'Olá, eu sou';
+    const text2 = 'Reginaldo Castro.';
+
+    const velocidadeLinha1 = 85;
+    const pausaEntreLinhas = 350;
+    const velocidadeLinha2 = 95;
+
+    if (prefersReducedMotion) {
+        line1.textContent = text1;
+        line2.textContent = text2;
+        line1.classList.remove('tw-typing');
+        line2.classList.add('tw-typing');
+        return;
+    }
+
+    line1.textContent = '';
+    line2.textContent = '';
+    line1.classList.add('tw-typing');
+    line2.classList.remove('tw-typing');
+
+    let i = 0;
+    let j = 0;
+
+    const typeSecondLine = () => {
+        if (j < text2.length) {
+            line2.textContent += text2.charAt(j);
+            j++;
+            window.setTimeout(typeSecondLine, velocidadeLinha2);
+        }
+    };
+
+    const typeFirstLine = () => {
+        if (i < text1.length) {
+            line1.textContent += text1.charAt(i);
+            i++;
+            window.setTimeout(typeFirstLine, velocidadeLinha1);
+        } else {
+            window.setTimeout(() => {
+                // Move o cursor da linha 1 para a linha 2
+                line1.classList.remove('tw-typing');
+                line2.classList.add('tw-typing');
+                typeSecondLine();
+            }, pausaEntreLinhas);
+        }
+    };
+
+    typeFirstLine();
+};
+
+runHeroTypewriter();
+
+const drawRGLogo = (container, duration = 2600, baseDelay = 0) => {
+    const paths = container.querySelectorAll('.rg-path');
+    if (!paths.length) return;
+
+    if (prefersReducedMotion) {
+        paths.forEach((path) => (path.style.strokeDashoffset = '0'));
+        return;
+    }
+
+    paths.forEach((path, index) => {
+        path.getAnimations().forEach((anim) => anim.cancel());
+
+        path.animate(
+            [
+                { strokeDashoffset: 1 },
+                { strokeDashoffset: 0 }
+            ],
+            {
+                duration,
+                delay: baseDelay + index * 260,
+                easing: 'cubic-bezier(0.22, 1, 0.36, 1)',
+                fill: 'forwards'
+            }
+        );
+    });
+};
+
+document.querySelectorAll('.logo-rg-outline, .hero-logo-stage').forEach((logo) => {
+    const isHero = logo.classList.contains('hero-logo-stage');
+
+    drawRGLogo(logo, isHero ? 2800 : 2200, isHero ? 150 : 50);
+
+    logo.addEventListener('mouseenter', () => {
+        drawRGLogo(logo, isHero ? 2000 : 1500, 0);
+    });
+});
