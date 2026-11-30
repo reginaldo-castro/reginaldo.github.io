@@ -1762,3 +1762,30 @@ img {
 .rg-path {
     opacity: 1 !important;
 }
+
+/* ===== REDE NEURAL APENAS NA SECTION HERO ===== */
+.hero {
+    position: relative;
+    overflow: hidden;
+}
+
+#neural-canvas {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    z-index: 0;
+}
+
+.hero .container,
+.hero .scroll-cue {
+    position: relative;
+    z-index: 1;
+}
+
+@media (prefers-reduced-motion: reduce), (pointer: coarse) {
+    #neural-canvas {
+        display: none;
+    }
+}
